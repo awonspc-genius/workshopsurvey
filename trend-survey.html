@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>월간 트렌드 리포트 설문</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#101A33;--mute:#56627E;--soft:#7C8DB5;--line:#E1E7F2;--blue:#3D5AF1;--blue2:#5B7CFA;--bg:#F6F8FD;--pink:#E8447A;--err:#E5484D}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0}
+body{background:radial-gradient(900px 600px at 90% -10%,#DCE6FF 0,rgba(246,248,253,0) 70%),radial-gradient(700px 500px at 0% 110%,#EFE6FF 0,rgba(246,248,253,0) 70%),var(--bg);color:var(--ink);font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;min-height:100vh;line-height:1.55;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 80px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.mk{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6F9BFF,#4B5BF0);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.top b{font-size:14px}.top span{font-size:12px;color:var(--mute);display:block}
+.lang{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.hero{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;box-shadow:0 20px 50px rgba(40,60,120,.06)}
+.kick{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#fff;background:linear-gradient(90deg,var(--blue),#8F7BF6);padding:5px 11px;border-radius:999px}
+h1{font-size:26px;line-height:1.3;margin:12px 0 10px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--mute);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font-size:13px;font-weight:700;color:var(--blue);background:#EEF2FF;border-radius:999px;padding:5px 12px}
+.prog{position:sticky;top:0;z-index:5;margin:18px -16px 0;padding:12px 16px;background:rgba(246,248,253,.92);backdrop-filter:blur(8px)}
+.prog .bar{height:8px;border-radius:99px;background:#E4E9F4;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#8F7BF6);transition:width .25s}
+.prog .t{font-size:12.5px;color:var(--mute);margin-top:6px;font-weight:600}
+.q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px;margin-top:16px;transition:border-color .2s,box-shadow .2s}
+.q.miss{border-color:var(--err);box-shadow:0 0 0 3px rgba(229,72,77,.12)}
+.q .no{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.06em}
+.q h2{font-size:18px;line-height:1.45;margin:6px 0 4px;letter-spacing:-.01em}
+.q .hint{font-size:13px;color:var(--soft);margin:0 0 12px}
+.q .err{display:none;color:var(--err);font-size:13px;font-weight:700;margin-top:10px}
+.q.miss .err{display:block}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#B9C6F5}
+.opt .bx{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid #C5CEE0;display:grid;place-items:center}
+.opt.multi .bx{border-radius:6px}
+.opt[aria-pressed="true"]{border-color:var(--blue);background:#F1F4FF;font-weight:700}
+.opt[aria-pressed="true"] .bx{border-color:var(--blue);background:var(--blue)}
+.opt[aria-pressed="true"] .bx:after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.opt.multi[aria-pressed="true"] .bx:after{width:10px;height:6px;border-radius:0;background:none;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.scale{display:grid;gap:8px;margin-top:12px}
+.scale.s5{grid-template-columns:repeat(5,1fr)}.scale.s4{grid-template-columns:repeat(4,1fr)}
+.scale .opt{flex-direction:column;justify-content:flex-start;gap:6px;text-align:center;padding:12px 6px;font-size:13px;line-height:1.35;min-height:92px}
+.scale .opt .n{font-size:18px;font-weight:800;color:var(--blue)}
+.scale .opt[aria-pressed="true"]{background:var(--blue);color:#fff}
+.scale .opt[aria-pressed="true"] .n{color:#fff}
+.scale .opt .bx{display:none}
+.other{margin-top:8px;display:none}
+.other.on{display:block}
+input[type=text],textarea{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#FBFCFF;color:var(--ink);outline:none}
+input[type=text]:focus,textarea:focus{border-color:var(--blue);background:#fff}
+textarea{min-height:110px;resize:vertical;margin-top:12px}
+.mx{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.mrow{border:1px solid var(--line);border-radius:16px;padding:14px;background:#FBFCFF}
+.mrow.miss{border-color:var(--err)}
+.mrow b{display:block;font-size:15px}
+.mrow small{display:block;color:var(--mute);font-size:13px;margin:2px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:700}
+.chip.na{color:var(--mute)}
+.chip.na[aria-pressed="true"]{color:#fff}
+.q{scroll-margin-top:70px}
+.send{display:block;width:100%;margin-top:22px;border:0;border-radius:999px;padding:17px;background:linear-gradient(90deg,var(--blue),#8F7BF6);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(61,90,241,.28)}
+.send:disabled{opacity:.6}
+.foot{text-align:center;color:var(--soft);font-size:12px;margin-top:22px}
+.done{display:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:44px 24px;margin-top:18px}
+.done .ok{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:#E7F2EE;color:#1F9D8B;font-size:30px;font-weight:800}
+.done h2{margin:0 0 8px;font-size:22px}
+.done p{margin:0;color:var(--mute)}
+.notice{display:none;margin-top:16px;background:#FFF7E6;border:1px solid #F5D9A6;border-radius:14px;padding:12px 14px;font-size:14px;color:#7A5200}
+@media (max-width:560px){
+  h1{font-size:22px}
+  .scale.s5,.scale.s4{grid-template-columns:1fr}
+  .scale .opt{flex-direction:row;min-height:0;text-align:left;padding:12px 14px;font-size:14.5px;gap:12px}
+  .scale .opt .n{font-size:16px;min-width:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="mk">31</div><div><b>BRK Genius</b><span data-t="마케팅전략실 지니어스팀">마케팅전략실 지니어스팀</span></div><button class="lang" id="lang" type="button">EN</button></div>
+
+  <section class="hero" id="hero">
+    <span class="kick" data-t="구성원 설문">구성원 설문</span>
+    <h1 data-t="월간 트렌드 리포트 만족도 및 수요 조사">월간 트렌드 리포트 만족도 및 수요 조사</h1>
+    <p data-t="리포트를 얼마나 보고 계신지, 업무에 얼마나 쓰이는지, 앞으로 어떤 내용이 더 필요한지 여쭙습니다. 응답은 리포트 운영 여부와 콘텐츠 개선에 쓰입니다.">리포트를 얼마나 보고 계신지, 업무에 얼마나 쓰이는지, 앞으로 어떤 내용이 더 필요한지 여쭙습니다. 응답은 리포트 운영 여부와 콘텐츠 개선에 쓰입니다.</p>
+    <div class="meta"><span data-t="10문항">10문항</span><span data-t="약 2~3분">약 2~3분</span></div>
+  </section>
+  <div class="notice" id="again" data-t="이 기기에서 이미 응답하셨어요. 다시 응답하면 새 응답으로 하나 더 저장됩니다.">이 기기에서 이미 응답하셨어요. 다시 응답하면 새 응답으로 하나 더 저장됩니다.</div>
+
+  <div class="prog" id="prog"><div class="bar"><i id="pbar"></i></div><div class="t" id="ptxt"></div></div>
+  <form id="f" novalidate></form>
+
+  <section class="done" id="done">
+    <div class="ok">✓</div>
+    <h2 data-t="응답해 주셔서 감사합니다">응답해 주셔서 감사합니다</h2>
+    <p data-t="보내주신 의견은 월간 트렌드 리포트 개선에 반영하겠습니다.">보내주신 의견은 월간 트렌드 리포트 개선에 반영하겠습니다.</p>
+  </section>
+  <div class="foot">© Baskin-Robbins Korea · <span data-t="마케팅전략실">마케팅전략실</span></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbySfHS9GSsKL7FXR4UHEZYJTX5pdkm3qLv00YrVPm6nKWHOt_trtl0vit1wf7Vm3gXU/exec";
+var SURVEY = "trend";            /* 같은 설문 저장소의 매장 설문과 섞이지 않게 _store 로 구분 */
+var DONE_KEY = "brk_trend_survey_done";
+
+/* 문항 (월간 트렌드 리포트 만족도 및 수요 조사 · Part 이름과 응답 형태는 화면에 쓰지 않음) */
+var Q = [
+ {id:"Q1", type:"one", t:"귀하의 소속은 어디입니까?", e:"Which team are you in?",
+  o:[["상품기획실","Product Planning"],["커머스마케팅실","Commerce Marketing"],["마케팅전략실","Marketing Strategy"],["그 외 부서(영업기획, 마케팅기획, 전략기획)","Other (Sales Planning, Marketing Planning, Strategy Planning)"]]},
+ {id:"Q2", type:"scale", t:"매월 이메일로 전달되는 월간 트렌드 리포트를 얼마나 자주 열람하십니까?", e:"How often do you open the monthly trend report sent by email?",
+  o:[["전혀 보지 않는다","Never"],["거의 보지 않는 편이다","Rarely"],["자주 보는 편이다","Often"],["항상 본다","Always"]]},
+ {id:"Q3", type:"many", show:function(a){ return a.Q2===1 || a.Q2===2; }, h:"해당하는 것을 모두 골라 주세요", he:"Choose all that apply",
+  t:"월간 트렌드 리포트를 자주 열람하지 않는 이유는 무엇입니까?", e:"Why don't you open the monthly trend report often?",
+  o:[["업무가 바빠 자료를 확인할 시간이 부족해서","Too busy to read it"],["담당 업무와 관련성이 낮아서","Not related to my work"],["관심 있는 주제나 콘텐츠가 부족해서","Not enough topics I care about"],["이미 다른 경로를 통해 접한 정보여서","I already get this information elsewhere"],["자료의 분량이 많거나 가독성이 낮아서","Too long or hard to read"],["리포트가 전달되는 것을 인지하지 못해서","I didn't know it was being sent"],["기타 (직접 입력)","Other (please specify)", "other"]]},
+ {id:"Q4", type:"scale", t:"월간 트렌드 리포트의 내용이 얼마나 흥미롭다고 느끼십니까?", e:"How interesting do you find the monthly trend report?",
+  o:[["전혀 흥미롭지 않다","Not at all interesting"],["흥미롭지 않은 편이다","Not very interesting"],["보통이다","Neutral"],["흥미로운 편이다","Fairly interesting"],["매우 흥미롭다","Very interesting"]]},
+ {id:"Q5", type:"scale", t:"월간 트렌드 리포트가 실제 업무에 얼마나 도움이 됩니까?", e:"How much does the monthly trend report help your actual work?",
+  o:[["전혀 도움이 되지 않는다","Not helpful at all"],["도움이 되지 않는 편이다","Not very helpful"],["보통이다","Neutral"],["도움이 되는 편이다","Fairly helpful"],["매우 도움이 된다","Very helpful"]]},
+ {id:"Q6", type:"matrix", t:"월간 트렌드 리포트의 각 콘텐츠에 대해 얼마나 만족하십니까?", e:"How satisfied are you with each part of the report?",
+  rows:[["Q6a","현재 트렌드","최근 국내외 시장 및 소비 트렌드, 주요 브랜드 사례","Current trends","Recent market and consumer trends in Korea and abroad, key brand cases"],
+        ["Q6b","3개월 앞선 시즌 트렌드","향후 시즌 및 주요 기념일 관련 트렌드와 사례","Season trends 3 months ahead","Trends and cases for upcoming seasons and key occasions"],
+        ["Q6c","스페셜 포커스","트렌드 테마, IP에 대한 분석","Special focus","Analysis of trend themes and IPs"]],
+  o:[["매우 불만족","Very dissatisfied"],["불만족","Dissatisfied"],["보통","Neutral"],["만족","Satisfied"],["매우 만족","Very satisfied"],["해당 콘텐츠를 보지 않아 평가하기 어려움","Haven't read it, can't rate"]]},
+ {id:"Q7", type:"one", t:"향후 월간 트렌드 리포트에서 가장 비중 있게 다루었으면 하는 콘텐츠는 무엇입니까?", e:"Which part should the report focus on most in the future?",
+  o:[["현재 트렌드","Current trends"],["3개월 앞선 시즌 트렌드","Season trends 3 months ahead"],["스페셜 포커스","Special focus"],["현재와 같이 균형 있게 구성","Keep the current balance"],["특별히 선호하는 콘텐츠 없음","No particular preference"]]},
+ {id:"Q8", type:"scale", t:"앞으로도 월간 트렌드 리포트를 지속적으로 받아보고 싶으십니까?", e:"Would you like to keep receiving the monthly trend report?",
+  o:[["전혀 받아보고 싶지 않다","Not at all"],["받아보고 싶지 않은 편이다","Rather not"],["보통이다","Neutral"],["받아보고 싶은 편이다","Would like to"],["매우 받아보고 싶다","Very much"]]},
+ {id:"Q9", type:"text", opt:true, t:"향후 스페셜 포커스에서 다루었으면 하는 주제가 있다면 자유롭게 작성해 주십시오.", e:"Any topics you'd like the special focus to cover? Feel free to write.",
+  ph:"예. 국내외 디저트 트렌드, 세대별 소비 특성, 유망 IP 및 협업 사례, 브랜드 마케팅 성공 사례 등", phe:"e.g. dessert trends in Korea and abroad, spending by generation, promising IPs and collaborations, brand marketing success stories"},
+ {id:"Q10", type:"text", opt:true, t:"월간 트렌드 리포트에 바라는 점이나 개선 의견이 있다면 자유롭게 작성해 주십시오.", e:"Anything else you'd like from the report, or ideas to improve it?",
+  ph:"자유롭게 적어 주세요", phe:"Write freely"}
+];
+
+var lang = "ko", ans = {}, other3 = "";
+function L(ko, en){ return lang === "en" && en ? en : ko; }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function visible(q){ return !q.show || q.show(ans); }
+
+function render(){
+  var n = 0;
+  document.getElementById("f").innerHTML = Q.map(function(q){
+    if(!visible(q)) return "";
+    n++;
+    var head = '<div class="no">Q' + n + '</div><h2>' + esc(L(q.t, q.e)) + '</h2>' + (q.h ? '<p class="hint">' + esc(L(q.h, q.he)) + '</p>' : (q.opt ? '<p class="hint">' + L("선택 응답", "Optional") + '</p>' : ''));
+    var body = "";
+    if(q.type === "one" || q.type === "many"){
+      body = '<div class="opts">' + q.o.map(function(o, i){
+        var on = q.type === "one" ? ans[q.id] === i + 1 : (ans[q.id] || []).indexOf(i + 1) > -1;
+        return '<button type="button" class="opt' + (q.type === "many" ? " multi" : "") + '" data-q="' + q.id + '" data-v="' + (i + 1) + '" aria-pressed="' + on + '"><span class="bx"></span><span>' + esc(L(o[0], o[1])) + '</span></button>';
+      }).join("") + '</div>';
+      if(q.id === "Q3"){ var oo = (ans.Q3 || []).indexOf(7) > -1;
+        body += '<div class="other' + (oo ? " on" : "") + '"><input type="text" id="q3o" maxlength="200" placeholder="' + esc(L("기타 이유를 적어 주세요", "Please describe")) + '" value="' + esc(other3) + '"></div>'; }
+    } else if(q.type === "scale"){
+      body = '<div class="scale s' + q.o.length + '">' + q.o.map(function(o, i){
+        return '<button type="button" class="opt" data-q="' + q.id + '" data-v="' + (i + 1) + '" aria-pressed="' + (ans[q.id] === i + 1) + '"><span class="bx"></span><span class="n">' + (i + 1) + '</span><span>' + esc(L(o[0], o[1])) + '</span></button>';
+      }).join("") + '</div>';
+    } else if(q.type === "matrix"){
+      body = '<div class="mx">' + q.rows.map(function(r){
+        return '<div class="mrow" data-row="' + r[0] + '"><b>' + esc(L(r[1], r[3])) + '</b><small>' + esc(L(r[2], r[4])) + '</small><div class="chips">' + q.o.map(function(o, i){
+          return '<button type="button" class="chip' + (i === 5 ? " na" : "") + '" data-q="' + r[0] + '" data-v="' + (i + 1) + '" aria-pressed="' + (ans[r[0]] === i + 1) + '">' + esc(L(o[0], o[1])) + '</button>';
+        }).join("") + '</div></div>';
+      }).join("") + '</div>';
+    } else {
+      body = '<textarea data-q="' + q.id + '" maxlength="1500" placeholder="' + esc(L(q.ph, q.phe)) + '">' + esc(ans[q.id] || "") + '</textarea>';
+    }
+    return '<section class="q" id="box-' + q.id + '">' + head + body + '<div class="err">' + L("이 문항에 답해 주세요", "Please answer this question") + '</div></section>';
+  }).join("") + '<button type="submit" class="send" id="send">' + L("제출하기", "Submit") + '</button>';
+  progress();
+}
+
+function required(){ return Q.filter(function(q){ return visible(q) && !q.opt; }); }
+function answered(q){
+  if(q.type === "many") return (ans[q.id] || []).length > 0 && ((ans[q.id] || []).indexOf(7) < 0 || other3.trim());
+  if(q.type === "matrix") return q.rows.every(function(r){ return ans[r[0]]; });
+  return !!ans[q.id];
+}
+function progress(){
+  var req = required(), d = req.filter(answered).length;
+  document.getElementById("pbar").style.width = Math.round(d / req.length * 100) + "%";
+  document.getElementById("ptxt").textContent = L(req.length + "문항 중 " + d + "개 응답", d + " of " + req.length + " answered");
+}
+
+document.getElementById("f").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-q]"); if(!b) return;
+  var id = b.getAttribute("data-q"), v = +b.getAttribute("data-v");
+  if(id === "Q3"){ var a = ans.Q3 || (ans.Q3 = []), k = a.indexOf(v); if(k > -1) a.splice(k, 1); else a.push(v); a.sort(); }
+  else ans[id] = v;
+  if(id === "Q2" && !(v === 1 || v === 2)){ delete ans.Q3; other3 = ""; }
+  var y = window.scrollY; render(); window.scrollTo(0, y);
+  var box = document.getElementById("box-" + id.replace(/[abc]$/, "")); if(box && answered(Q.filter(function(q){ return q.id === id.replace(/[abc]$/, ""); })[0])) box.classList.remove("miss");
+  if(id === "Q3" && v === 7 && (ans.Q3 || []).indexOf(7) > -1){ var o = document.getElementById("q3o"); if(o) o.focus(); }
+});
+document.getElementById("f").addEventListener("input", function(e){
+  if(e.target.id === "q3o"){ other3 = e.target.value; progress(); return; }
+  var id = e.target.getAttribute("data-q"); if(id) ans[id] = e.target.value;
+});
+document.getElementById("f").addEventListener("submit", function(e){
+  e.preventDefault();
+  var miss = required().filter(function(q){ return !answered(q); });
+  document.querySelectorAll(".q").forEach(function(x){ x.classList.remove("miss"); });
+  if(miss.length){
+    miss.forEach(function(q){ var b = document.getElementById("box-" + q.id); if(b) b.classList.add("miss"); });
+    var first = document.getElementById("box-" + miss[0].id); if(first) first.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  /* 저장: 문항마다 고른 보기 글자(국문) + 척도 점수 */
+  var rec = { _store: SURVEY, _id: "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), _submittedAt: new Date().toISOString(), _lang: lang };
+  Q.forEach(function(q){
+    if(!visible(q)) return;
+    if(q.type === "one") rec[q.id] = q.o[ans[q.id] - 1][0];
+    else if(q.type === "scale"){ rec[q.id] = ans[q.id]; rec[q.id + "_label"] = q.o[ans[q.id] - 1][0]; }
+    else if(q.type === "many"){ rec[q.id] = (ans[q.id] || []).map(function(v){ return q.o[v - 1][0]; }); if((ans[q.id] || []).indexOf(7) > -1) rec.Q3_other = other3.trim(); }
+    else if(q.type === "matrix") q.rows.forEach(function(r){ var v = ans[r[0]]; rec[r[0]] = v <= 5 ? v : "NA"; rec[r[0] + "_label"] = q.o[v - 1][0]; });
+    else { var t = String(ans[q.id] || "").trim(); if(t) rec[q.id] = t; }
+  });
+  var btn = document.getElementById("send"); btn.disabled = true; btn.textContent = L("보내는 중…", "Sending…");
+  fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({ type: "response", data: rec }) })
+    .then(function(){
+      try{ localStorage.setItem(DONE_KEY, rec._submittedAt); }catch(e){}
+      document.getElementById("f").style.display = "none"; document.getElementById("prog").style.display = "none";
+      document.getElementById("again").style.display = "none";
+      document.getElementById("done").style.display = "block"; window.scrollTo(0, 0);
+    })
+    .catch(function(){ btn.disabled = false; btn.textContent = L("제출하기", "Submit"); alert(L("보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", "Couldn't send. Please check your connection and try again.")); });
+});
+
+/* 한/영 */
+var EN = {"마케팅전략실 지니어스팀":"Marketing Strategy · Genius Team","구성원 설문":"Staff survey","월간 트렌드 리포트 만족도 및 수요 조사":"Monthly Trend Report: satisfaction and needs survey",
+ "리포트를 얼마나 보고 계신지, 업무에 얼마나 쓰이는지, 앞으로 어떤 내용이 더 필요한지 여쭙습니다. 응답은 리포트 운영 여부와 콘텐츠 개선에 쓰입니다.":"We'd like to know how often you read the report, how useful it is for your work, and what you'd like to see next. Your answers will guide whether we keep the report and how we improve it.",
+ "10문항":"10 questions","약 2~3분":"About 2-3 min","이 기기에서 이미 응답하셨어요. 다시 응답하면 새 응답으로 하나 더 저장됩니다.":"You've already answered on this device. Answering again saves one more response.",
+ "응답해 주셔서 감사합니다":"Thank you for your answers","보내주신 의견은 월간 트렌드 리포트 개선에 반영하겠습니다.":"We'll use your feedback to improve the monthly trend report.","마케팅전략실":"Marketing Strategy"};
+function applyLang(){
+  document.querySelectorAll("[data-t]").forEach(function(el){ var k = el.getAttribute("data-t"); el.textContent = lang === "en" ? (EN[k] || k) : k; });
+  document.getElementById("lang").textContent = lang === "en" ? "한국어" : "EN";
+  document.documentElement.lang = lang; render();
+}
+document.getElementById("lang").addEventListener("click", function(){ lang = lang === "en" ? "ko" : "en"; applyLang(); });
+
+try{ if(localStorage.getItem(DONE_KEY)) document.getElementById("again").style.display = "block"; }catch(e){}
+render();
+})();
+</script>
+</body>
+</html>
